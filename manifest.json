@@ -1,0 +1,17 @@
+{
+  "short_name": "PhysRacer",
+  "name": "Physics Racer 2D - MRU y MRUV",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3085/3085331.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0d0d1a",
+  "theme-color": "#0d0d1a",
+  "display": "standalone",
+  "orientation": "landscape"
+}

@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #050510;
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 10px;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: #00f0ff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    font-size: 1.8rem;
+}
+
+p.subtitle {
+    color: #8a8aae;
+    font-size: 0.85rem;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    background: #0d0d1f;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    border: 2px solid #1a1a3a;
+}
+
+canvas {
+    background: #090914; /* El fondo se dibuja dinámicamente en JS ahora */
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #222244;
+    width: 100%;
+    height: auto;
+}
+
+#dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 10px;
+    background: #04040a;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    border: 1px solid #1a1a3a;
+    gap: 5px;
+}
+
+.stat-box {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.6rem;
+    color: #555577;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+#pos-player { color: #00f0ff; }
+#pos-rival { color: #ff007f; }
+
+/* --- MODAL DE TRIVIA EN LA PARTE SUPERIOR --- */
+#trivia-overlay {
+    position: absolute;
+    top: 20px; /* Movido arriba para despejar la pista */
+    left: 20px;
+    right: 20px;
+    background: rgba(10, 10, 25, 0.88);
+    backdrop-filter: blur(4px); /* Efecto esmerilado moderno */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    border: 1px solid #00f0ff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+#trivia-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#level-indicator {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffeb3b;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#question-box {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    color: #fff;
+}
+
+#options-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+.option-btn {
+    background: #16162d;
+    color: #e0e0ff;
+    border: 1px solid #2a2a52;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.option-btn:hover {
+    background: #222244;
+    border-color: #00f0ff;
+}
+
+/* --- MENÚ DE SELECCIÓN DE NIVELES --- */
+.screen {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(8, 8, 18, 0.98);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 15px;
+}
+
+.screen-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+
+#levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.lvl-btn {
+    width: 100%;
+    height: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: #111126;
+    border: 2px solid #26264d;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lvl-btn.active:hover {
+    background: #00f0ff;
+    color: #000;
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.lvl-btn.blocked {
+    background: #080810;
+    border-color: #151525;
+    color: #333;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #00f0ff, #0072ff);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#game-over-screen { display: none; }
+
+#feedback {
+    position: absolute;
+    top: 45%; /* Centrado bajo la caja de preguntas */
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,0,0,0.9);
+    pointer-events: none;
+    z-index: 25;
+    display: none;
+    text-align: center;
+    width: 90%;
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.2rem; }
+    #levels-grid { grid-template-columns: repeat(4, 1fr); }
+    #question-box { font-size: 0.8rem; }
+    .option-btn { padding: 8px; font-size: 0.8rem; }
+    #options-container { grid-template-columns: 1fr; }
+}

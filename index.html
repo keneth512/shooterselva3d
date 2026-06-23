@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Racer 2D - PWA</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d0d1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PHYSICS RACER 2D</h1>
+        <p class="subtitle">Supera los retos de MRU y MRUV nivel por nivel</p>
+    </header>
+
+    <div id="game-container">
+        <canvas id="raceCanvas" width="800" height="400"></canvas>
+
+        <div id="feedback"></div>
+
+        <div id="level-screen" class="screen">
+            <h2 class="screen-title">SELECCIONA UN NIVEL</h2>
+            <div id="levels-grid">
+                </div>
+        </div>
+
+        <div id="trivia-overlay">
+            <div id="level-indicator">NIVEL X</div>
+            <div id="question-box">Cargando problema...</div>
+            <div id="options-container">
+                <button class="option-btn" onclick="checkAnswer(0)">Opción A</button>
+                <button class="option-btn" onclick="checkAnswer(1)">Opción B</button>
+                <button class="option-btn" onclick="checkAnswer(2)">Opción C</button>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="screen">
+            <h2 id="game-over-title">¡NIVEL COMPLETADO!</h2>
+            <p id="game-over-msg"></p>
+            <div style="display: flex; gap: 15px;">
+                <button class="btn-primary" onclick="showLevelMenu()">MENÚ DE NIVEL</button>
+                <button class="btn-primary" id="next-level-btn" onclick="nextLevel()">SIGUIENTE NIVEL</button>
+            </div>
+        </div>
+
+        <div id="dashboard">
+            <div class="stat-box">
+                <div class="stat-label">Tu Posición</div>
+                <div class="stat-value" id="pos-player">0 m</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Fase del Nivel</div>
+                <div class="stat-value" id="distance-box" style="color: #ffeb3b;">Analizando Problema</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Posición Rival</div>
+                <div class="stat-value" id="pos-rival">0 m</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Servicio de App Activo'))
+                .catch(err => console.log('Error al activar:', err));
+        }
+    </script>
+</body>
+</html>
